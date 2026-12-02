@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Wedding — Sample Demo | AEREMI DIGITAL</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--w:#5b1428;--g:#c9a45c;--iv:#fbf5ea}*{box-sizing:border-box;margin:0}body{font:16px/1.7 Inter,sans-serif;background:var(--iv);color:#3a1520;text-align:center;overflow-x:hidden}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;color:var(--w)}h1{font-size:clamp(3rem,13vw,6rem);line-height:1}h2{font-size:2.2rem;margin-bottom:14px}
+section{padding:64px 6%;max-width:760px;margin:auto}.hero{max-width:none;min-height:100svh;display:grid;place-content:center;gap:14px;background:linear-gradient(160deg,var(--w),#2d0a14);color:var(--iv)}.hero h1{color:var(--g)}
+.note{background:var(--g);color:var(--w);font-size:.8rem;padding:6px}#cd{display:flex;justify-content:center;gap:12px}#cd div{border:1px solid var(--g);border-radius:10px;padding:10px 14px;min-width:64px}#cd b{display:block;font-size:1.6rem;font-family:"Cormorant Garamond",serif}
+.ev{border-top:1px solid var(--g);padding:16px 0}.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gal i{aspect-ratio:1;background:linear-gradient(150deg,var(--w),var(--g));border-radius:6px;opacity:.85}
+form{display:grid;gap:12px;text-align:left}input,select{min-height:48px;padding:0 14px;border:1px solid var(--g);border-radius:8px;font:inherit;background:#fff;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--w);color:var(--iv);border:0;font:500 1rem Inter;text-decoration:none;cursor:pointer}.btn.wa{background:#25D366;color:#073b1c}
+</style></head><body>
+<div class="note">Sample demo with fictional names — AEREMI DIGITAL</div>
+<header class="hero"><p>Together with their families</p><h1>Aarav &amp; Meera</h1><p>14 February 2027 · Jaipur</p><div id="cd" aria-live="off"></div></header>
+<section><h2>Our Story</h2><p>They met over a shared love of old bookshops, and a rainy afternoon turned into a lifetime of conversations. This is sample copy — your own story goes here.</p></section>
+<section><h2>Celebrations</h2><div class="ev"><b>Mehendi</b><br>12 Feb, 4:00 PM</div><div class="ev"><b>Wedding Ceremony</b><br>14 Feb, 11:00 AM</div><div class="ev"><b>Reception</b><br>14 Feb, 7:30 PM</div>
+<p style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jaipur+Rajasthan">Open venue map</a></p></section>
+<section><h2>Moments</h2><div class="gal" role="img" aria-label="Sample photo gallery placeholders"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<section><h2>RSVP</h2><form id="rsvp" novalidate><input name="n" placeholder="Your name" required aria-label="Your name"><select name="a" aria-label="Attendance"><option>Joyfully attending</option><option>Regretfully declining</option></select><button class="btn">Send RSVP</button><p id="msg" role="status"></p></form></section>
+<section><button class="btn wa" id="wa" type="button">Create Something Like This</button></section>
+<script src="../js/config.js"></script><script src="../js/whatsapp.js"></script><script>
+const T=new Date("2027-02-14T11:00:00+05:30"),c=document.getElementById("cd");
+(function t(){let d=Math.max(0,T-Date.now()),u=[["Days",864e5],["Hrs",36e5],["Min",6e4]];c.innerHTML=u.map(([l,m])=>{const v=Math.floor(d/m);d-=v*m;return`<div><b>${v}</b>${l}</div>`}).join("");setTimeout(t,3e4)})();
+rsvp.onsubmit=e=>{e.preventDefault();msg.textContent=rsvp.n.value.trim()?"Thank you! (Demo only — nothing was sent.)":"Please enter your name."};
+wa.onclick=e=>{e.preventDefault();openWhatsApp("Hi AEREMI DIGITAL! I'd like to create something like the Royal Wedding demo (WD001).")};
+</script></body></html>

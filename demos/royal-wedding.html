@@ -9,13 +9,61 @@ section{padding:64px 6%;max-width:760px;margin:auto}.hero{max-width:none;min-hei
 .ev{border-top:1px solid var(--g);padding:16px 0}.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gal i{aspect-ratio:1;background:linear-gradient(150deg,var(--w),var(--g));border-radius:6px;opacity:.85}
 form{display:grid;gap:12px;text-align:left}input,select{min-height:48px;padding:0 14px;border:1px solid var(--g);border-radius:8px;font:inherit;background:#fff;width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--w);color:var(--iv);border:0;font:500 1rem Inter;text-decoration:none;cursor:pointer}.btn.wa{background:#25D366;color:#073b1c}
+</style><style>
+:root{--w:#542038;--g:#d2b178;--iv:#f7f5f0;--ink:#28232a;--muted:#716b73}
+body{background:var(--iv);color:var(--ink);text-align:left}
+.note{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 20px;background:#eee7dc;color:#5a4a4b;font-size:.72rem;letter-spacing:.03em}
+.note a{color:var(--w);font-weight:600;text-decoration:none}
+.hero{position:relative;isolation:isolate;min-height:82svh;padding:100px 24px 70px;background:linear-gradient(180deg,rgba(30,17,28,.32),rgba(30,17,28,.72)),url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=88") center 42%/cover;color:#fff}
+.hero::after{position:absolute;inset:22px;border:1px solid rgba(210,177,120,.72);content:"";pointer-events:none}
+.hero h1{max-width:900px;color:#fff;font-size:5.5rem;line-height:.96;text-shadow:0 3px 22px rgba(0,0,0,.2)}
+.hero>p:first-child{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.hero>p:nth-of-type(2){font-size:.9rem;letter-spacing:.08em}
+#cd{gap:0;margin-top:22px}
+#cd div{min-width:76px;padding:10px 18px;border:0;border-left:1px solid rgba(210,177,120,.72);border-radius:0;color:#f5eee4;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
+#cd div:last-child{border-right:1px solid rgba(210,177,120,.72)}
+#cd b{font-size:1.75rem;color:#fff}
+section{max-width:860px;padding:88px 28px;margin:auto}
+section h2{font-size:2.8rem;line-height:1.05}
+section p{color:var(--muted);max-width:64ch}
+section:nth-of-type(2){max-width:none;background:#fff}
+section:nth-of-type(2)>*{display:block;max-width:804px;margin-left:auto;margin-right:auto}
+.ev{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 20px;padding:20px 0;border-top:1px solid #e8dfd3;color:var(--muted)}
+.ev b{color:var(--w);font:600 1.45rem "Cormorant Garamond",Georgia,serif}
+.gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gal i{min-height:130px;border-radius:4px;background-position:center;background-size:cover;opacity:1}
+.gal i:nth-child(1){background-image:url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80")}
+.gal i:nth-child(2){background-image:url("https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=700&q=80")}
+.gal i:nth-child(3){background-image:url("https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=700&q=80")}
+.gal i:nth-child(4){background-image:url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80")}
+.gal i:nth-child(5){background-image:url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80")}
+.gal i:nth-child(6){background-image:url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80")}
+.moments{max-width:1040px}
+form{max-width:520px;gap:14px}
+input,select{border-color:#d8d1c8;border-radius:4px;color:var(--ink)}
+.btn{min-height:48px;padding:0 22px;border-radius:4px;background:var(--w);font-size:.9rem}
+.btn:hover{filter:brightness(1.08)}
+.btn.wa{background:#25D366;color:#073b1c}
+#msg{min-height:24px;color:var(--w);font-size:.86rem}
+section:last-of-type{text-align:center}
+@media(max-width:600px){
+	.note{justify-content:space-between;font-size:.64rem}
+	.hero{min-height:78svh;padding:90px 20px 54px;background-position:58% center}
+	.hero::after{inset:12px}
+	.hero h1{font-size:3.5rem}
+	section{padding:64px 20px}
+	section h2{font-size:2.35rem}
+	.ev{grid-template-columns:1fr}
+	.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+	.gal i{min-height:110px}
+}
 </style></head><body>
-<div class="note">Sample demo with fictional names — AEREMI DIGITAL</div>
+<div class="note"><span>Sample invitation · Fictional names · AEREMI DIGITAL</span><a href="../templates.html">Back to collection →</a></div>
 <header class="hero"><p>Together with their families</p><h1>Aarav &amp; Meera</h1><p>14 February 2027 · Jaipur</p><div id="cd" aria-live="off"></div></header>
 <section><h2>Our Story</h2><p>They met over a shared love of old bookshops, and a rainy afternoon turned into a lifetime of conversations. This is sample copy — your own story goes here.</p></section>
 <section><h2>Celebrations</h2><div class="ev"><b>Mehendi</b><br>12 Feb, 4:00 PM</div><div class="ev"><b>Wedding Ceremony</b><br>14 Feb, 11:00 AM</div><div class="ev"><b>Reception</b><br>14 Feb, 7:30 PM</div>
 <p style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jaipur+Rajasthan">Open venue map</a></p></section>
-<section><h2>Moments</h2><div class="gal" role="img" aria-label="Sample photo gallery placeholders"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<section class="moments"><h2>Moments</h2><div class="gal" role="img" aria-label="Sample wedding photo gallery"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
 <section><h2>RSVP</h2><form id="rsvp" novalidate><input name="n" placeholder="Your name" required aria-label="Your name"><select name="a" aria-label="Attendance"><option>Joyfully attending</option><option>Regretfully declining</option></select><button class="btn">Send RSVP</button><p id="msg" role="status"></p></form></section>
 <section><button class="btn wa" id="wa" type="button">Create Something Like This</button></section>
 <script src="../js/config.js"></script><script src="../js/whatsapp.js"></script><script>

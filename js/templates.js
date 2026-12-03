@@ -31,29 +31,36 @@ const CATS = ["All",...new Set(TEMPLATES.map(t => t.cat))];
 function tplMessage(t){ return `Hi AEREMI DIGITAL! I'm interested in the ${t.name} Template (${t.id}). Please share customization options and pricing.`; }
 function tplCard(t){
   const demo = t.demo
-    ? `<a class="btn btn-ghost" href="${t.demo}">Live demo</a>`
-    : `<span class="btn btn-ghost is-off" aria-disabled="true">Demo coming soon</span>`;
-  return `<article class="card tpl" data-reveal>
-    <div class="art" style="--a:${t.a};--b:${t.b}" role="img" aria-label="${t.name} preview"><span>${t.name}</span><small>${t.cat}</small></div>
-    <div class="tpl-body"><h3>${t.name}</h3><p class="muted">${t.cat} · ${t.id}</p><p>${t.desc}</p>
+    ? `<a class="btn btn-ghost" href="${t.demo}">View live demo <span aria-hidden="true">↗</span></a>`
+    : `<span class="demo-status" aria-label="Live demo not available yet">Preview coming soon</span>`;
+  return `<article class="card design-card" data-reveal>
+    <div class="art template-art" style="--a:${t.a};--b:${t.b}" role="img" aria-label="${t.name}, ${t.cat} design preview"><span class="art-label">A PERSONALIZED INVITATION</span><strong>${t.name}</strong><span class="art-rule" aria-hidden="true"></span><small>${t.cat}</small></div>
+    <div class="tpl-body"><p class="design-category">${t.cat}<span>${t.id}</span></p><h3>${t.name}</h3><p class="design-desc">${t.desc}</p>
     <p class="price">${PRICE_PLACEHOLDER}</p>
-    <div class="row">${demo}<button class="btn btn-wa" data-wa="${tplMessage(t).replace(/"/g,"&quot;")}">WhatsApp</button></div></div></article>`;
+    <div class="design-actions">${demo}<button class="btn btn-wa" data-wa="${tplMessage(t).replace(/"/g,"&quot;")}">Enquire <span aria-hidden="true">↗</span></button></div></div></article>`;
 }
 (function(){
   const grid = document.getElementById("tpl-grid"); if (!grid) return;
   const bar = document.getElementById("tpl-filters"), sort = document.getElementById("tpl-sort");
+  const search = document.getElementById("tpl-search"), count = document.getElementById("tpl-count");
   const limit = +grid.dataset.limit || 99;
   let cat = new URLSearchParams(location.search).get("cat"); if (!CATS.includes(cat)) cat = "All";
   function draw(){
     let list = TEMPLATES.filter(t => cat === "All" || t.cat === cat);
+    const query = search ? search.value.trim().toLowerCase() : "";
+    if (query) list = list.filter(t => `${t.name} ${t.cat} ${t.desc}`.toLowerCase().includes(query));
     if (sort && sort.value === "newest") list = [...list].sort((x,y)=>y.order-x.order);
+    const total = list.length;
     list = list.slice(0, limit);
-    grid.innerHTML = list.length ? list.map(tplCard).join("") : `<p class="empty">No templates in this category yet. <button class="link" data-wa="Hi AEREMI DIGITAL! I'd like a custom ${cat} website.">Ask us for a custom design</button></p>`;
-    bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === cat));
+    grid.innerHTML = list.length ? list.map(tplCard).join("") : `<p class="empty">No designs match those filters. Try another search or <button class="link" data-wa="Hi AEREMI DIGITAL! I'd like a custom ${cat} website.">ask us for a custom design</button>.</p>`;
+    if (count) count.textContent = `Showing ${list.length}${total > limit ? ` of ${total}` : ""} ${total === 1 ? "design" : "designs"}`;
+    bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
     window.revealInit && window.revealInit();
   }
-  bar.innerHTML = CATS.map(c => `<button class="chip" type="button">${c}</button>`).join("");
-  bar.addEventListener("click", e => { if (e.target.matches("button")) { cat = e.target.textContent; draw(); } });
+  const categories = bar.hasAttribute("data-featured") ? ["All", "Wedding", "Birthday", "Engagement", "Baby Shower"] : CATS;
+  bar.innerHTML = categories.map(c => `<button class="chip" type="button" data-cat="${c}" aria-pressed="${c === cat}">${c}</button>`).join("");
+  bar.addEventListener("click", e => { const button = e.target.closest("[data-cat]"); if (button) { cat = button.dataset.cat; draw(); } });
+  search && search.addEventListener("input", draw);
   sort && sort.addEventListener("change", draw);
   draw();
 })();

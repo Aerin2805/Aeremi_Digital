@@ -143,6 +143,8 @@ section{padding:88px 0}
 .showcase-link{margin-top:30px}
 .showcase .btn-ghost{color:#fff;border-color:#65738a}
 .showcase .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.showcase .design-card .btn-ghost{color:var(--navy);border-color:var(--line)}
+.showcase .design-card .btn-ghost:hover{background:var(--bg);border-color:var(--navy)}
 .filter-list{display:flex;flex-wrap:wrap;gap:8px}
 #tpl-filters{margin-bottom:26px}
 .chip{min-height:37px;padding:0 14px;border:1px solid #68768b;border-radius:3px;background:transparent;color:#e4e9f1;font:500 .8rem Inter,sans-serif;transition:background .2s,border-color .2s,color .2s}

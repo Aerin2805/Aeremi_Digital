@@ -1,20 +1,51 @@
 /* Shared header, footer, floating buttons, reveal. Add built pages to PAGES. */
 const PAGES = [["Home","index.html"],["Templates","templates.html"]];
+try {
+  const savedTheme = localStorage.getItem("aeremi-theme");
+  document.documentElement.dataset.theme = savedTheme === "dark" || savedTheme === "light"
+    ? savedTheme
+    : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+} catch {
+  document.documentElement.dataset.theme = "light";
+}
 (function(){
   const root = document.body.dataset.root || "", cur = location.pathname.split("/").pop() || "index.html";
   const logo = `<a class="logo" href="${root}index.html" aria-label="AEREMI DIGITAL home"><img src="${root}assets/logo/logo.png" alt="AEREMI DIGITAL" width="200" height="45"></a>`;
   const links = PAGES.map(([n,h]) => `<a href="${root}${h}"${h===cur?' aria-current="page"':""}>${n}</a>`).join("");
   const HI = "Hi AEREMI DIGITAL! I'd like to create a personalized website for my special occasion.";
+  document.querySelectorAll(".plan .price").forEach(p => p.textContent = PRICE_PLACEHOLDER);
   const hdr = document.getElementById("site-header");
   if (hdr) {
-    hdr.innerHTML = `<div class="wrap nav">${logo}<nav id="menu" aria-label="Main">${links}<button class="btn btn-primary" data-wa="${HI}">Let's Talk</button></nav><button id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></div>`;
+    hdr.innerHTML = `<div class="wrap nav">${logo}<nav id="menu" aria-label="Main"><div class="nav-links">${links}</div><div class="nav-actions"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"></button><button class="btn btn-primary" data-wa="${HI}">Start a project <span aria-hidden="true">↗</span></button></div></nav><button id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button></div>`;
     const b = document.getElementById("burger"), m = document.getElementById("menu");
     b.onclick = () => b.setAttribute("aria-expanded", m.classList.toggle("open"));
+    const themeButton = hdr.querySelector(".theme-toggle");
+    const icons = {
+      light: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>`,
+      dark: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>`
+    };
+    const syncThemeButton = () => {
+      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      themeButton.innerHTML = icons[current];
+      themeButton.setAttribute("aria-label", `Switch to ${next} mode`);
+      themeButton.title = `Switch to ${next} mode`;
+    };
+    syncThemeButton();
+    themeButton.onclick = () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("aeremi-theme", next); } catch {}
+      syncThemeButton();
+    };
     addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 8), {passive:true});
   }
   const ftr = document.getElementById("site-footer");
-  if (ftr) ftr.innerHTML = `<div class="wrap foot"><div>${logo}<p class="muted">Personalized mini websites for weddings, birthdays and every occasion worth sharing.</p></div><div><h4>Explore</h4>${links}</div><div><h4>Contact</h4><button class="link" data-wa="${HI}">WhatsApp</button><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><a href="${CONTACT.instagram}" target="_blank" rel="noopener">Instagram</a></div></div><p class="wrap copy">© ${new Date().getFullYear()} AEREMI DIGITAL. All rights reserved.</p>`;
-  document.body.insertAdjacentHTML("beforeend", `<button class="fab wa" data-wa="${HI}" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11 19.9L3 29l6.300-1.900A13 13 0 1 0 16 3zm0 2.400a10.600 10.600 0 1 1-5.500 19.700l-.4-.2-3.700 1.100 1.200-3.600-.3-.4A10.600 10.600 0 0 1 16 5.400zm-4 5.300c-.3 0-.7.100-1 .5-.4.400-1.300 1.200-1.300 3s1.300 3.500 1.500 3.700c.2.300 2.600 4.100 6.400 5.600 3.100 1.200 3.700 1 4.400.9.700-.1 2.200-.9 2.500-1.800.3-.9.300-1.600.2-1.800-.1-.2-.4-.3-.8-.5l-2.300-1.100c-.3-.1-.6-.2-.8.200l-1 1.200c-.2.300-.4.300-.8.100-.4-.2-1.600-.6-3-1.900-1.100-1-1.900-2.300-2.100-2.600-.2-.4 0-.6.200-.8l.6-.7c.2-.2.200-.4.400-.6.100-.3.100-.5 0-.7l-1-2.400c-.2-.6-.5-.6-.8-.6z"/></svg></button><button class="fab top" id="top" aria-label="Back to top" hidden>↑</button>`);
+  const emailLink = CONTACT.email && !CONTACT.email.includes("your-domain") ? `<a href="mailto:${CONTACT.email}">${CONTACT.email}</a>` : "";
+  const instagramLink = CONTACT.instagram && !CONTACT.instagram.includes("your-handle") ? `<a href="${CONTACT.instagram}" target="_blank" rel="noopener">Instagram</a>` : "";
+  if (ftr) ftr.innerHTML = `<div class="wrap foot"><div class="foot-brand">${logo}<p>Personalized invitation websites for celebrations worth sharing.</p></div><div class="foot-links"><h2>Explore</h2>${links}</div><div class="foot-contact"><h2>Have an occasion in mind?</h2><p>Tell us what you’re celebrating. We’ll help you find the right design.</p><button class="link" data-wa="${HI}">Start a conversation <span aria-hidden="true">↗</span></button>${emailLink}${instagramLink}</div></div><div class="wrap copy"><span>© ${new Date().getFullYear()} AEREMI DIGITAL</span><span>Made for moments that matter.</span></div>`;
+  const whatsappIcon = `<svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M24 3.2C12.3 3.2 2.8 12.6 2.8 24.2c0 3.8 1 7.2 2.8 10.2L3.5 45l10.7-2.8c3 1.7 6.3 2.5 9.8 2.5 11.7 0 21.2-9.4 21.2-21S35.7 3.2 24 3.2Z" fill="#fff"/><path d="M24 6.6c-9.8 0-17.8 7.9-17.8 17.6 0 3.5 1 6.7 2.8 9.4l-1.5 6.1 6.3-1.6c2.9 1.8 6.4 2.9 10.2 2.9 9.8 0 17.8-7.9 17.8-17.6S33.8 6.6 24 6.6Z" fill="#25D366"/><circle cx="17" cy="24" r="2" fill="#fff"/><circle cx="24" cy="24" r="2" fill="#fff"/><circle cx="31" cy="24" r="2" fill="#fff"/></svg>`;
+  document.body.insertAdjacentHTML("beforeend", `<button class="fab wa" data-wa="${HI}" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">${whatsappIcon}</button><button class="fab top" id="top" aria-label="Back to top" hidden>↑</button>`);
   const top = document.getElementById("top");
   addEventListener("scroll", () => top.hidden = scrollY < 600, {passive:true});
   top.onclick = () => scrollTo({top:0,behavior:"smooth"});

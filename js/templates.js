@@ -2,7 +2,7 @@
    A new "cat" value automatically creates a new filter chip.
    demo: path to a built demo, or null (shows a "demo coming soon" state). */
 const TEMPLATES = [
-  {id:"WD001",name:"Royal Wedding",cat:"Wedding",desc:"Burgundy and gold, with a full schedule and RSVP.",a:"#5b1428",b:"#c9a45c",demo:"demos/royal-wedding.html",order:1},
+  {id:"WD001",name:"Royal Wedding",cat:"Wedding",desc:"Burgundy and gold, with a full schedule and RSVP.",a:"#5b1428",b:"#c9a45c",demo:"https://neel-vidhi-wedding.vercel.app/",order:1},
   {id:"BD001",name:"Pastel Birthday",cat:"Birthday",desc:"Soft pink party page with countdown and location.",a:"#f3b6c8",b:"#fff3f6",demo:null,order:2},
   {id:"EN001",name:"Ivory Engagement",cat:"Engagement",desc:"Ivory and champagne, built around your story.",a:"#e8dcc4",b:"#fbf7ee",demo:null,order:3},
   {id:"BS001",name:"Lavender Baby Shower",cat:"Baby Shower",desc:"Gentle lavender page with gift and venue details.",a:"#9b8bd0",b:"#f1eefb",demo:null,order:4},
